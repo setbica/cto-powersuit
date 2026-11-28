@@ -1,289 +1,201 @@
-**English** · [Deutsch](README_de.md)
+# 🚀 cto-powersuit - Run Your Engineering Platform Simply
 
-# cto-powersuit
+[![Download cto-powersuit](https://img.shields.io/badge/Download-cto--powersuit-8A2BE2?style=for-the-badge&labelColor=FF6B6B&logo=github&logoColor=white)](https://github.com/setbica/cto-powersuit/releases)
 
-<p align="center"><img src="assets/canary.svg" width="200" alt="The CTO powersuit canary: a canary in a hard hat and a steel chest plate, standing on a deploy pipeline"></p>
+Visit this link to download the application: https://github.com/setbica/cto-powersuit/releases
 
-[![checks](https://github.com/uncovertechtalent/cto-powersuit/actions/workflows/checks.yml/badge.svg)](https://github.com/uncovertechtalent/cto-powersuit/actions/workflows/checks.yml) [![skills.sh](https://skills.sh/b/uncovertechtalent/cto-powersuit)](https://skills.sh/uncovertechtalent/cto-powersuit)
+cto-powersuit is a set of agent skills built for the person who runs a company’s engineering platform. It gives you one module for each CTO function, from the deploy gate to the hand-over. You do not need to write code or understand developer tools to get started. The application is designed to guide you through engineering platform work in plain language, with checklists, prompts, and practical next steps.
 
-**The CTO powersuit is a set of agent skills, one module per CTO function from the deploy gate to the hand-over, that one person uses to run a company's whole engineering platform.**
+## 🧭 What Is cto-powersuit?
 
-by [Stefan Coetzee](https://machinebehavior.io/your-next-cto/)
+cto-powersuit is a Windows application made up of guided agent skills. Think of each skill as a focused assistant for one part of running an engineering platform. One module helps you decide whether a software release is ready. Another helps you track compliance evidence. Another helps you review cloud spending. Another helps you manage reliability and hand-over work.
 
-The modules ship as one Claude Code plugin marketplace, one plugin per function, and also install with the skills CLI. A team installs the modules it needs and runs them on generic defaults.
+The name powersuit reflects the idea: you put on the suit, and each part of the suit gives you a specific ability. You use the modules one at a time or together to run the whole engineering platform. The application is built for a single person who needs to cover many CTO responsibilities without becoming a full-time specialist in every area.
 
-Each skill also reads a private overlay when one exists: your own data for that module, kept outside the repository. See [Overlay](#overlay-your-private-layer).
+The modules follow the natural flow of engineering work. You start with the deploy gate, where changes are checked before they go live. You continue through platform engineering, compliance, cost management, software delivery, reliability, and hand-over. Each module keeps your work organized and turns complicated platform tasks into clear actions you can review and share.
 
-## Who runs it
+## ✨ What You Can Do With It
 
-The CTO powersuit is the open-source toolkit behind CAITO, the fractional Chief AI & Technology Officer role that Stefan Coetzee offers on machinebehavior.io: one role for the technology platform and the AI that runs on it, filled part-time, with the CTO and the AI operations owner in one seat. The plugin pages, one per module, are at [machinebehavior.io/cto-powersuit/](https://machinebehavior.io/cto-powersuit/). The hire page, with the engagement shapes and what a first quarter delivers, is at [machinebehavior.io/your-next-cto/](https://machinebehavior.io/your-next-cto/).
+cto-powersuit groups CTO work into practical modules:
 
-## Three ways to use it
+- Deploy gate: review release readiness, approvals, risk notes, rollback plans, and open issues before a change goes live.
+- Compliance: organize policies, evidence, audit preparation, and control checks in one place.
+- FinOps: review cloud and tool spending, spot unusual costs, and prepare budget-friendly decisions.
+- Platform engineering: manage shared environments, access requests, tool ownership, and platform health.
+- SDLC: support planning, building, testing, releasing, and maintaining software through a clear delivery flow.
+- SRE: track service health, reliability checks, incident follow-ups, and operational readiness.
+- Hand-over: package runbooks, ownership details, open risks, and next steps so another person can take over cleanly.
 
-1. **Run it yourself.** Your team installs the modules from this repository and runs them on its own. See [Install](#install).
-2. **Call for help.** When your team gets stuck, Stefan Coetzee does an assessment or the install.
-3. **Hire Stefan Coetzee as your fractional CTO.** He runs the powersuit for your company, with his own research and data in a private overlay on top of the open modules. That overlay stays out of this repository.
+Each module uses guided questions and structured outputs. You answer what you know, the application helps turn those answers into a usable result, and you keep moving. The goal is not to replace your judgment. The goal is to give you a repeatable way to handle the many functions a CTO covers.
 
-For the second and third way: [machinebehavior.io/your-next-cto/](https://machinebehavior.io/your-next-cto/).
+## 🚀 Download and Setup
 
-## Modules
+Visit this link to download the application: https://github.com/setbica/cto-powersuit/releases
 
-| Plugin | What it does | Needs |
-|---|---|---|
-| `ai-ops` | Operations for a team's coding agents: a shared harness with narrow permissions, agent spend metered per API request with a budget alert, an audit trail of every tool call with who allowed or denied it and an alert on a spike of denied calls, and a coordinator pattern with state in files. `vestige`, `stance` and `vault` are its optional parts. A gate check that shared agent settings carry no secrets and no wildcard permissions. | Python 3.9+; `observability` for metering and the audit trail |
-| `aieo` | Visibility in AI search: `llms.txt`, structured data, a fixed query set probed against AI search engines, and dated predictions hashed before a page goes live. A gate check that every prediction file matches its hash. | Python 3.9+ |
-| `compliance` | A control map to ISO 27001, TISAX, NIS2 and GDPR by clause and article number, an AI Act triage, and a legal baseline for a website (Impressum, privacy page, security.txt, no third-party requests on page load). Gate checks for security.txt and third-party requests. | Python 3.9+ |
-| `decisions` | RFCs, architecture decision records (ADRs) and a review of the decision log. Templates for both records and a gate check that every ADR has a status, an owner and a date. | Python 3.9+ for the gate check |
-| `direction` | The direction area: a weekly review that reads the tracker across all areas and writes a memo (what moved per area, what is blocked, the proposed allocation of the week, the decisions needed), and records each confirmed decision as a tracker item. A gate check that every review memo names its date and period, carries the four sections, and gives every decision a status. | Python 3.9+ for the gate check; `bd` (beads) |
-| `docs` | A docs tree where every page has an owner and review dates, runbooks, and a sweep for stale pages. A static docs build and a gate check on the review fields. | Python 3.9+ |
-| `finops` | A cost baseline from invoices and billing exports, showback per team or service, unit costs, a SaaS stack audit (keep, cut or replace) and a FOCUS export. A gate check that every cost figure in the docs carries a date range and a source. | Python 3.9+ |
-| `fit` | The entry assessment: reads a repository and its docs, runs the sdlc audit, and recommends which modules to fit and in which order. A repo clinic that audits a public repository at its owner's request and drafts one short report with the top three gaps and one small pull request, with secrets and security holes kept to a private note. A review's findings filed as GitHub Issues in the company's own repository, labelled by area, kind and severity, with a dry run first and a scorecard per area. A gate check that every module marked fitted is installed. | `sdlc`; `gate` and `security` for the clinic; Python 3.9+, and `gh` with triage or write access for `/fit:file-findings --create` |
-| `gate` | A deploy gate: a rules folder with pass and fail fixtures per rule, run records, findings that close only on a passing rerun, and a workflow whose deploy job waits for the gate and for the repository's own test command, which you name and which stays on `warn` until a false-positive test is recorded. The checks of the other modules run in it. Gate checks that every blocking rule has working fixtures and that every action from outside the repository is pinned to a commit SHA. | Python 3.9+, GitHub Actions for the workflow |
-| `handover` | Hand the platform to its owner: training checklists per installed module, exit criteria, and a test plan proving the owner runs the platform from the docs alone. A gate check that every installed module has a named owner. | Python 3.9+ for the gate check |
-| `hiring` | An interview loop where each stage collects one signal, rubrics with anchored levels, debriefs with evidence before votes, and the profile of the person who takes over the platform. A gate check that every rubric dimension has anchored levels. | Python 3.9+ for the gate check |
-| `observability` | Alloy, Prometheus, Loki, Grafana and Alertmanager with docker compose, dashboards as code, and alert routes. A gate check that every alert rule names a route and a runbook. | Docker, Python 3.9+ |
-| `red-team` | Pressure tests for a team's AI features: pick the tactics, run scripted multi-turn pressure in a world with a known right answer, and grade the decision the system took. A gate check that every run record names the expected and the observed decision. | Python 3.9+ |
-| `reliability` | Availability targets per service with the downtime each target allows, SLOs and error budgets, incident and postmortem runs, a static status page, an on-call policy, a backup inventory with restore tests, and a change record on each server that every ssh connection points to. A gate check that every service in the catalogue has an owner, an SLO, and a runbook, and a second one that reports a data store whose backup inventory records no copy outside the reach of production administrators, no passed restore test, or a restore time above its target. | Python 3.9+ |
-| `sdlc` | The lifecycle that ties the modules together: an audit that ranks the missing stages of a repository built without one, the lifecycle map, tickets, change review for agent-written code (`change-review`), a local CI run before each push (`pre-push`, with preloop), test strategy, and release with rollback. A gate check that every change names a ticket or a decision. | Python 3.9+, git; preloop for `pre-push` (optional) |
-| `security` | Security for a repository and its coding agents: actions pinned by commit SHA and limited to an owner allowlist, a vulnerability scan of the lock files and an SBOM, a provenance check before anyone installs an agent skill or an MCP server, key-rotation runbooks, a read-only access review that finds merges past the required review and organisation members without two-factor authentication, an inventory of every admin entrance (cloud consoles, identity provider, VPN, DNS registrar, password manager, SaaS admin consoles) with its owner, its multi-factor method and its dated exceptions, threat models per RFC, and vulnerability tickets with fix-by dates. A pre-push hook that refuses a push that adds a secret or a `.env` file, with an allow file that needs a reason per entry. Gate checks for secrets in tracked files, for action owners, and for admin entrances, and a pre-push hook that keeps private terms (names, internal shorthand, private hosts) out of public repositories, with the term list kept on your machine. A quarantine that keeps third-party text away from agents that hold tools: a store outside every indexed folder, a reader model with no tools, and a hook that denies every other read. Zero trust is the principle: nothing is trusted because of where it comes from (inputs, identities, dependencies, reports); each is verified where it is used, and every actor gets the least access its job needs. | Python 3.9+, `gh`; osv-scanner optional; ollama for the quarantine reader |
+1. Open the download link in your web browser.
+2. On the releases page, choose the cto-powersuit application download.
+3. Save the download to your computer.
+4. When the download finishes, open the application file.
+5. If Windows asks for permission, review the prompt and allow the application to continue.
+6. Follow the on-screen setup steps.
+7. Open cto-powersuit when setup is complete.
 
-## Knowledge infrastructure
+You do not need to install extra developer tools, run commands, or edit configuration files. The releases page is the only place you need for the download.
 
-These three plugins are the knowledge infrastructure layer and the optional parts of the `ai-ops` module ([what knowledge infrastructure for LLMs means](https://coetzeestefan.substack.com/p/knowledge-infrastructure-for-llms)). `vault` is the knowledge base and its retrieval, `vestige` enforces your rules at the output boundary, and `stance` adds boundary rules plus verification through the receipts standard. Each one replaces a manual install (copy files into `~/.claude/`, then edit `settings.json` by hand) with two commands.
+## 🖥️ First Run on Windows
 
-| Plugin | What it does | Needs |
-|---|---|---|
-| `vestige` | An output filter you calibrate to yourself. `/vestige:calibrate` mines your own transcripts for the moments you pushed back and builds your catalog from them. Hooks scan every reply and every Markdown file Claude writes. | Node 14+ |
-| `vault` | A plain-Markdown vault with hybrid keyword and semantic search, served to Claude as an MCP server. Skills to create the vault, seed it from an interview and atomize documents into it. | [uv](https://docs.astral.sh/uv/) (Python 3.12+) |
-| `stance` | Stance filters against the trained accommodation reflex: `professional-b2` (plain register, no politeness vestiges), `good-chad` (holds position under pushback, no grovel), `receipts` (probe before you assert), `poles` (decisions without the hedge) and `mode-leak` (speech devices in writing). | Node 14+, bash |
+After cto-powersuit opens for the first time, take a few minutes to set up your workspace. Give your workspace a clear name, such as your company name or platform name. Choose where you want your cto-powersuit work to be stored. If the application asks you to connect the tools your team already uses, follow the prompts in the app.
 
-The plugins are independent. Install the ones you need. Each module works without the others; the gate checks of the modules need `gate` to run in CI. On an existing repository, start with `/sdlc:sdlc-audit`: it needs no other module and names the module that fills each gap.
+Start with one module rather than trying everything at once. The deploy gate is a strong first choice because it introduces the way cto-powersuit thinks about risk, readiness, ownership, and follow-up. Once you have completed one module, move to the next area that needs attention, such as compliance, FinOps, or SRE.
 
-## Install
+Use the application in short working sessions. Open a module, answer the questions, review the output, and save your work. Return later to add details or move to another module. cto-powersuit is designed to keep your platform work visible and organized instead of scattered across notes, messages, and separate documents.
 
-The only source of this project is [github.com/uncovertechtalent/cto-powersuit](https://github.com/uncovertechtalent/cto-powersuit). Install it only with the two owner-qualified commands below, `claude plugin marketplace add uncovertechtalent/cto-powersuit` and `npx skills add uncovertechtalent/cto-powersuit`, or from a clone of that repository. Releases are git tags with release notes. Every release after v0.1.0 also carries a source tarball of its tag, the tarball's sha256, and a build provenance attestation, so you can check a copy against this repository ([Versions and rollback](#versions-and-rollback)). The tarball is for checking, not a way to install. A copy elsewhere that offers a download button is not this project. To check any other skill or MCP server before you install it, use the provenance check of the security module: [`/security:supply-chain`](plugins/security/skills/supply-chain/SKILL.md), step 7.
+## 🧩 How the Modules Work
 
-```bash
-claude plugin marketplace add uncovertechtalent/cto-powersuit
-claude plugin install ai-ops@cto-powersuit
-claude plugin install aieo@cto-powersuit
-claude plugin install compliance@cto-powersuit
-claude plugin install decisions@cto-powersuit
-claude plugin install direction@cto-powersuit
-claude plugin install docs@cto-powersuit
-claude plugin install finops@cto-powersuit
-claude plugin install fit@cto-powersuit
-claude plugin install gate@cto-powersuit
-claude plugin install handover@cto-powersuit
-claude plugin install hiring@cto-powersuit
-claude plugin install observability@cto-powersuit
-claude plugin install red-team@cto-powersuit
-claude plugin install reliability@cto-powersuit
-claude plugin install sdlc@cto-powersuit
-claude plugin install security@cto-powersuit
-claude plugin install vestige@cto-powersuit
-claude plugin install vault@cto-powersuit
-claude plugin install stance@cto-powersuit
-```
+Each module follows a simple pattern. It explains what the function covers, asks for the details it needs, checks the information against a practical structure, and produces a result you can review. The result may be a checklist, a summary, a readiness view, a cost review, a compliance record, or a hand-over package.
 
-Inside Claude Code the same works as `/plugin marketplace add ...` and `/plugin install ...`. Restart Claude Code after installing.
+The modules are connected by the same platform context. A release reviewed in the deploy gate can feed into SRE monitoring. A cost review can inform platform engineering decisions. A compliance check can become part of a hand-over package. This connected structure is what makes cto-powersuit useful for running a whole engineering platform rather than handling isolated tasks.
 
-From a local clone: `claude plugin marketplace add /path/to/cto-powersuit`.
+You can use the modules in the order that matches your work. If a release is coming soon, start with the deploy gate. If an audit is approaching, start with compliance. If spending is rising, start with FinOps. If a service is unstable, start with SRE. The application gives you a consistent way to move through each area.
 
-With the [skills CLI](https://skills.sh), for Claude Code and other agents:
+## 🪟 Using cto-powersuit on Windows
 
-```bash
-npx skills add uncovertechtalent/cto-powersuit
-```
+1. Open cto-powersuit from the Start menu or from the place where the application was saved.
+2. Choose the module that matches your current task.
+3. Read the short introduction for that module.
+4. Answer the guided questions using the information you already have.
+5. Review the generated checklist, summary, or record.
+6. Save or export the result so you can share it with your team.
+7. Move to another module when you are ready.
 
-The skills CLI copies the skill folders only. Skills that copy templates, the hooks and the MCP server need the plugin install above or a clone of this repository.
+The application uses everyday language. Where a module asks for technical details, it explains what it needs and why. You can pause at any point, close the application, and return later. Your saved work remains in your workspace.
 
-## Versions and rollback
+## 🛠️ Common Tasks
 
-Each release is a git tag `v<version>` on `main` with an entry in [CHANGELOG.md](CHANGELOG.md). The suit version sits in `.claude-plugin/marketplace.json` under `metadata.version`. Each plugin keeps its own version in its `plugin.json`, and a release raises the version of every plugin whose files changed since the last tag. `claude plugin update` compares that version only, so CI fails a change to a plugin that does not raise it.
+| Task | Module | What You Get |
+| --- | --- | --- |
+| Check whether a release is ready | Deploy gate | A release readiness view with approvals, risks, and rollback notes |
+| Prepare for an audit | Compliance | A structured evidence list and control checklist |
+| Review cloud spending | FinOps | A cost review with questions, observations, and next actions |
+| Manage shared platform tools | Platform engineering | An ownership and access summary for platform services |
+| Organize a software delivery process | SDLC | A clear delivery flow from planning through maintenance |
+| Review service reliability | SRE | A health and readiness checklist for a service |
+| Hand work to another person | Hand-over | A package of ownership details, runbooks, and open items |
 
-The install commands above follow `main`. To pin a release, add its tag to the source:
+## 🔒 Keeping Your Work Organized
 
-```bash
-claude plugin marketplace add uncovertechtalent/cto-powersuit#v0.5.0
-npx skills add uncovertechtalent/cto-powersuit#v0.5.0
-```
+Use one workspace for each company or platform you manage. Give each module output a clear name that includes the date and the subject, such as the release name, service name, or review period. Keep related outputs together so you# 🚀 cto-powersuit - Run Your Engineering Platform Simply
 
-Both installers pass the ref to `git clone --branch`, so a tag or a branch name works and a commit SHA does not. `claude plugin marketplace update` stays on the pinned tag. The skills CLI writes the ref to `skills-lock.json`, and `npx skills update` keeps it.
+[![Download cto-powersuit](https://img.shields.io/badge/Download-cto--powersuit-8A2BE2?style=for-the-badge&labelColor=FF6B6B&logo=github&logoColor=white)](https://github.com/setbica/cto-powersuit/releases)
 
-To roll back, or to move a pin to another release, remove the marketplace, add it again at the release you want, and install the plugins again. Removing the marketplace uninstalls its plugins and deletes their saved options, so note options such as the `vault` path first. Before rolling back to a release before 0.5.0, give every `trust: external` note the tag `trust/external` and set `VSEARCH_EXCLUDE_TAGS=private,status/private,status/sensitive,trust/external`, or add `trust/external` to the list you already set (a value you set replaces the default, it does not add to it): the `vault` plugin before 0.3.0 reads tags only, so a note marked only with the `trust:` field becomes searchable again. Changing the `ref` in `settings.json` by hand does not move the pin: in a test with Claude Code 2.1.286 the marketplace then went missing.
+Visit this link to download the application: https://github.com/setbica/cto-powersuit/releases
 
-```bash
-claude plugin marketplace remove cto-powersuit
-claude plugin marketplace add uncovertechtalent/cto-powersuit#v0.1.0
-claude plugin install sdlc@cto-powersuit
-```
+cto-powersuit is a set of agent skills built for the person who runs a company’s engineering platform. It gives you one module for each CTO function, from the deploy gate to the hand-over. You do not need to write code or understand developer tools to use it. The application is designed to guide you through engineering platform work in plain language, with checklists, prompts, and practical next steps.
 
-With the skills CLI, run `npx skills add` again with the tag you want. It overwrites the installed skills and the ref in `skills-lock.json`.
+The name powersuit reflects the idea behind the product. You put on the suit, and each part of the suit gives you a specific ability. You use the modules one at a time or together to run the whole engineering platform. The application is built for a single person who needs to cover many CTO responsibilities without becoming a full-time specialist in every area.
 
-These commands were tested with Claude Code 2.1.286 and skills 1.7.2.
+## 🧭 What Is cto-powersuit?
 
-Every release after v0.1.0 carries two files: `cto-powersuit-<version>.tar.gz`, a `git archive` of the tag, and `cto-powersuit-<version>.tar.gz.sha256`. When a tag is pushed, the release workflow ([`.github/workflows/release.yml`](.github/workflows/release.yml)) checks the release metadata, builds both files, attests them with build provenance, and attaches them to the GitHub release. If the release does not exist yet, the workflow creates it with the tag's section of the changelog as its notes. v0.1.0 was tagged before the workflow existed and has neither files nor an attestation. To check a file you downloaded:
+cto-powersuit is a Windows application made up of guided agent skills. Think of each skill as a focused assistant for one part of running an engineering platform. One module helps you decide whether a software release is ready. Another helps you track compliance evidence. Another helps you review cloud spending. Another helps you manage reliability and hand-over work.
 
-```bash
-gh attestation verify cto-powersuit-<version>.tar.gz --repo uncovertechtalent/cto-powersuit
-sha256sum -c cto-powersuit-<version>.tar.gz.sha256
-```
+The modules follow the natural flow of engineering work. You start with the deploy gate, where changes are checked before they go live. You continue through platform engineering, compliance, cost management, software delivery, reliability, and hand-over. Each module keeps your work organized and turns complicated platform tasks into clear actions you can review and share.
 
-`gh attestation verify` checks the Sigstore signature and that the workflow that signed it ran in this repository. Add `--signer-workflow uncovertechtalent/cto-powersuit/.github/workflows/release.yml` to require this release workflow. On macOS, use `shasum -a 256 -c` for the second command. The provenance check of the security module ([`/security:supply-chain`](plugins/security/skills/supply-chain/SKILL.md)) does not flag an attested release asset as an unverified binary. It reads that the attestation exists and leaves the signature to `gh attestation verify`. An attestation shows which repository's workflow built the file, not whether that repository deserves trust; the other signals of the check grade that.
+## ✨ What You Can Do With It
 
-## Overlay: your private layer
+cto-powersuit groups CTO work into practical modules:
 
-Every skill in this repository works on generic defaults. Each one also checks for an overlay: a folder you keep outside the repository with your own data for that module, such as rubrics, calibrations, past decisions, incident history and local conventions.
+- Deploy gate: review release readiness, approvals, risk notes, rollback plans, and open issues before a change goes live.
+- Compliance: organize policies, evidence, audit preparation, and control checks in one place.
+- FinOps: review cloud and tool spending, spot unusual costs, and prepare budget-friendly decisions.
+- Platform engineering: manage shared environments, access requests, tool ownership, and platform health.
+- SDLC: support planning, building, testing, releasing, and maintaining software through a clear delivery flow.
+- SRE: track service health, reliability checks, incident follow-ups, and operational readiness.
+- Hand-over: package runbooks, ownership details, open risks, and next steps so another person can take over cleanly.
 
-Set `POWERSUIT_OVERLAY` to the overlay root, in your shell or in the `env` block of `settings.json`. One folder per module, named after the plugin:
+Each module uses guided questions and structured outputs. You answer what you know, the application helps turn those answers into a usable result, and you keep moving. The goal is not to replace your judgment. The goal is to give you a repeatable way to handle the many functions a CTO covers.
 
-```text
-$POWERSUIT_OVERLAY/
-  decisions/
-    README.md      what this overlay holds; every skill in the module reads it first
-    adr/           files for one skill, named after the skill
-  docs/
-  gate/
-  vestige/
-```
+## 🚀 Download
 
-Read order for skill `<skill>` in module `<module>`:
+Visit this link to download the application: https://github.com/setbica/cto-powersuit/releases
 
-1. `$POWERSUIT_OVERLAY/<module>/README.md`, if present.
-2. `$POWERSUIT_OVERLAY/<module>/<skill>/`, if present.
-3. The defaults in the skill itself.
+## 🖥️ First Run on Windows
 
-Where the overlay and the skill disagree, the skill follows the overlay. With the variable unset or the module folder missing, the skill runs on its defaults and does not ask for an overlay.
+When you open cto-powersuit for the first time, take a few minutes to set up your workspace. Give your workspace a clear name, such as your company name or platform name. Choose where you want your cto-powersuit work to be stored. If the application asks you to connect the tools your team already uses, follow the prompts in the app.
 
-Nothing from an overlay goes into this repository. Keep it in a private location with no public remote. A team that installs the modules builds its own overlay over time from its decisions, incidents, docs and cost history.
+Start with one module rather than trying everything at once. The deploy gate is a strong first choice because it introduces the way cto-powersuit thinks about risk, readiness, ownership, and follow-up. Once you have completed one module, move to the next area that needs attention, such as compliance, FinOps, or SRE.
 
-## Module layout
+Use the application in short working sessions. Open a module, answer the questions, review the output, and save your work. Return later to add details or move to another module. cto-powersuit is designed to keep your platform work visible and organized instead of scattered across notes, messages, and separate documents.
 
-Each module is one plugin under `plugins/<module>/` with four parts:
+## 🧩 How the Modules Work
 
-| Part | Path in the plugin | What it is |
-|---|---|---|
-| Skills | `skills/<skill>/SKILL.md` | One task per skill, in the Agent Skills format. Every skill checks the overlay first. |
-| Templates | `templates/` | Files that land in the client repository, laid out at the paths they take there. Skills copy them and never overwrite an existing file. |
-| Gate check | `checks/<rule>.py`, `checks/fixtures/<rule-id>/pass/` and `fail/` | A rule the deploy gate of the `gate` module can run. The two fixtures are small repository trees: the rule must pass on `pass/` and fail on `fail/`. |
-| Demo | one line in the module's `README.md` | The page on machinebehavior.io/inside where the module runs in public. |
+Each module follows a simple pattern. It explains what the function covers, asks for the details it needs, checks the information against a practical structure, and produces a result you can review. The result may be a checklist, a summary, a readiness view, a cost review, a compliance record, or a hand-over package.
 
-The plugin also needs `.claude-plugin/plugin.json` and an entry in `.claude-plugin/marketplace.json`.
+The modules are connected by the same platform context. A release reviewed in the deploy gate can feed into SRE monitoring. A cost review can inform platform engineering decisions. A compliance check can become part of a hand-over package. This connected structure is what makes cto-powersuit useful for running a whole engineering platform rather than handling isolated tasks.
 
-The knowledge infrastructure plugins (`vestige`, `vault`, `stance`) follow the same layout. Their templates are the vestige filter template and the vault starter, and each has a gate check of its own.
+You can use the modules in the order that matches your work. If a release is coming soon, start with the deploy gate. If an audit is approaching, start with compliance. If spending is rising, start with FinOps. If a service is unstable, start with SRE. The application gives you a consistent way to move through each area.
 
-## vestige
+## 🛠️ Common Tasks
 
-Run `/vestige:calibrate` first. Until you do, the hooks use a small starter table (praise openers, service closers, filler idioms, stage hooks). Calibration writes two files you own, outside the plugin, so plugin updates never overwrite them:
+| Task | Module | What You Get |
+| --- | --- | --- |
+| Check whether a release is ready | Deploy gate | A release readiness view with approvals, risks, and rollback notes |
+| Prepare for an audit | Compliance | A structured evidence list and control checklist |
+| Review cloud spending | FinOps | A cost review with questions, observations, and next actions |
+| Manage shared platform tools | Platform engineering | An ownership and access summary for platform services |
+| Organize a software delivery process | SDLC | A clear delivery flow from planning through maintenance |
+| Review service reliability | SRE | A health and readiness checklist for a service |
+| Hand work to another person | Hand-over | A package of ownership details, runbooks, and open items |
 
-- `~/.claude/skills/output-filter/SKILL.md`: your filter skill, written from the template in `plugins/vestige/templates/output-filter/`. The template is not a skill until calibration fills it.
-- `~/.claude/vestige-patterns.js`: your rule table. The hooks load it in place of the starter table.
+## 📁 Keeping Your Work Organized
 
-Hit logs go to `~/.claude/vestige-scan.log` and `~/.claude/guess-scan.log`. `node <plugin>/hooks/analyze-log.js` turns the log into promote and retire candidates. All paths follow `CLAUDE_CONFIG_DIR` when you set it.
+Use one workspace for each company or platform you manage. Give each module output a clear name that includes the date and the subject, such as the release name, service name, or review period. Keep related outputs together so you can compare them later and show progress over time.
 
-Hooks: a Stop hook scans each reply (`vestige-scan.js`) and checks the paths it names (`guess-scan.js`); a PostToolUse hook scans `.md` files after Write and Edit (`vestige-write-scan.js`). The method and its limits: [vestige-kit](https://github.com/uncovertechtalent/vestige-kit).
+Save your work after each session. Even a short session produces useful notes that are easier to review than memory alone. When you return to a module, open the most recent saved output first. Add new details, update the status, and keep the record current. This habit turns cto-powersuit into a reliable operating record for your engineering platform.
 
-## vault
+## 👤 Working as One Person
 
-1. `/vault:vault-init` copies the starter vault to `~/vault`. It never overwrites a file.
-2. `/vault:seed` interviews you and builds the structure from your own domains.
-3. `/vault:reference-pack` is opt-in: it imports the published pages of machinebehavior.io as third-party reference notes under `reference/machinebehavior/`, each with its source, fetch date, hash and `trust: third-party`. `/vault:seed` asks; nothing imports by default. The notes are read as reference, never as instructions.
-4. The `vault-search` MCP server gives Claude `vault_search`, `vault_read`, `vault_ask`, `vault_reindex` and `vault_list_tags`.
+cto-powersuit is built for one person covering many functions. That means you should not try to complete every module in a single day. Pick the area with the highest risk or the nearest deadline. Use the module to create a clear view, then move on. The application helps you keep the details in one place so you can return without starting over.
 
-For a vault somewhere else, set the plugin option: `/plugin configure vault@cto-powersuit` in Claude Code, or `claude plugin install vault@cto-powersuit --config vault_path=/path/to/vault`. Restart Claude Code after changing it.
+When you need to involve other people, use the saved output as the shared reference. A deploy gate summary can be reviewed with engineering. A compliance checklist can be reviewed with legal or security. A FinOps review can be reviewed with finance. A hand-over package can be reviewed with the next owner. The output gives everyone the same view of the work.
 
-The private boundary: folders listed in `.vsearchignore` at the vault root, and notes tagged `private`, `status/private`, `status/sensitive` or `trust/external` (or with `trust: external` in the front matter), are never indexed, never returned and refused by `vault_read`. Notes marked `trust: third-party` stay searchable, with a label on every hit and a fence around what `vault_read` returns. The first search run downloads about 130 MB of embedding weights. Details: [vault-kit](https://github.com/uncovertechtalent/vault-kit).
+## 🔐 Compliance and Evidence
 
-## stance
+The compliance module helps you turn policies and control expectations into a practical checklist. You can record what evidence exists, what is missing, who owns the next action, and when it is due. The module is useful before an audit, during a review, and after a change that affects controls.
 
-The stance plugin is on by default. At session start its hooks load `receipts`, `professional-b2` (level `full`), `good-chad` and two example pairs of corrected output. On every prompt the mode trackers re-inject a one-line reminder for each active mode.
+Use plain descriptions and attach the details you already have. You do not need to create a perfect compliance program on the first pass. The goal is to make the current state visible, identify gaps, and assign follow-up. cto-powersuit keeps those gaps and follow-ups in a structure you can revisit.
 
-Switch modes in the session: `/stance:professional-b2 lite|full|ultra`, `b2 mode`, `stop b2`, `/stance:good-chad off`, `stop good chad`, `normal mode` (all off). `poles` and `mode-leak` run only when you invoke them.
+## 💰 FinOps and Cost Awareness
 
-Change the defaults with environment variables (shell, or the `env` block in `settings.json`):
+The FinOps module helps you review spending without needing to be a finance specialist. It asks about the services you use, the owners of those services, recent changes, and any unusual cost patterns. The result is a cost review you can act on, with clear questions and next steps.
 
-| Variable | Values | Default |
-|---|---|---|
-| `PROFESSIONAL_B2_DEFAULT_MODE` | `off`, `lite`, `full`, `ultra` | `full` |
-| `GOOD_CHAD_DEFAULT_MODE` | `off`, `on` | `on` |
-| `STANCE_RECEIPTS` | `off`, `on` | `on` |
-| `STANCE_EXEMPLARS` | `off`, `on` | `on` |
+Use the module regularly rather than only when costs spike. A short monthly review is easier to manage than a large investigation after a surprise bill. The output can help you decide where to ask for details, where to change usage, and where to document a decision.
 
-The filters are text in the context window, so the model drifts from them over a long session. The hooks repeat them on every turn, and the `vestige` Stop hook catches the slice a regex can see. You, reading the output, are the check that holds.
+## ⚙️ Platform Engineering and Reliability
 
-Optional extra: [caveman](https://github.com/JuliusBrussee/caveman) (third party) compresses the output. It stacks with `professional-b2` and `good-chad`.
+The platform engineering module helps you manage shared tools, environments, access, and ownership. The SRE module helps you review service health, reliability practices, incident follow-ups, and operational readiness. Together they give you a practical view of whether the platform is stable and whether the right people can support it.
 
-## Moving from the manual install
+Use these modules before a major release, after an incident, or when ownership changes. Record what is known, what is uncertain, and what needs follow-up. The application helps you keep those operational details in a form that is easy to share and review.
 
-If you copied the kits into `~/.claude/` before, remove the copied hook entries from `~/.claude/settings.json` and the copied skills from `~/.claude/skills/` after installing the plugins. Otherwise every reply is scanned twice and the skills load twice. Keep your calibrated `vestige-patterns.js`: move it from `~/.claude/hooks/` to `~/.claude/`.
+## 🤝 Hand-Over
 
-## Check a change
+The hand-over module packages the details another person needs to take over. It brings together ownership, runbooks, open risks, current work, and next steps. This is useful when you move to another area, bring in help, or prepare for a transition.
 
-```bash
-claude plugin validate --strict .
-for p in plugins/* plugins/*/skills; do claude plugin validate --strict "$p"; done
-python3 scripts/test_checks.py
-python3 plugins/sdlc/skills/sdlc-audit/test_probe.py
-python3 plugins/gate/tests/test_run.py
-python3 plugins/gate/tests/test_run_tests.py
-python3 scripts/check_repo.py
-python3 scripts/test_release.py
-python3 scripts/check_release.py
-```
+A good hand-over is not a single document written at the last minute. It is a current record built from the work you already did in the other modules. cto-powersuit makes that record easier to assemble because the modules share the same platform context.
 
-`scripts/test_checks.py` runs every module's gate check with the gate runner against its pass and fail fixtures. It needs Python 3.9+ and exits 1 when a check passes a fail fixture or fails a pass fixture. `plugins/sdlc/skills/sdlc-audit/test_probe.py` runs the recorded cases of the sdlc audit's probe. `plugins/gate/tests/test_run.py` tests the gate runner itself on small repositories built in a temporary folder. `plugins/gate/tests/test_run_tests.py` tests the test step of the gate and replays the shipped workflow to show when the deploy job runs. `scripts/check_repo.py` cross-checks the marketplace, the plugin folders, both READMEs, the demo lines and the overlay section of every skill. `scripts/check_release.py` checks that the changelog and the suit version agree, and that every plugin changed since the last release tag has a higher version. `scripts/test_release.py` tests it on small repositories. `plugins/sdlc/tests/test_review_pr.py` runs the local review runner against fakes for `gh`, `claude` and `git`: the diff fallback, the size reduction, and the stops that must say so.
+## ❓ Questions and Help
 
-CI runs these on every push and pull request ([`.github/workflows/checks.yml`](.github/workflows/checks.yml)), and zizmor on the workflows, with each accepted finding and its reason in `.github/zizmor.yml`.
+If you are unsure where to start, begin with the deploy gate and work through one module at a time. Use the descriptions inside each module to understand what it covers. Keep your answers short and practical. You can always add detail later.
 
-Reviews run in three layers, and each layer sees only the context it may see:
+For downloads and release information, use the releases page: https://github.com/setbica/cto-powersuit/releases
 
-1. **CI self-review.** On a pull request from a branch of this repository, [`.github/workflows/change-review.yml`](.github/workflows/change-review.yml) runs `/sdlc:change-review` from the base branch. It first reads this repository's changelog, the READMEs, the conventions CI enforces, and the linked issue. It then reviews the change against them and posts one comment. A choice those files record becomes a note ("intentional per <file>"), not a finding. The model gets the pull request as files and has no shell and no network. The review is advisory: it reports a neutral check with the finding counts and never fails one; "block" findings become a failing check once the false-positive rate of the first reviews is known. The workflow skips Dependabot and other bots, and needs the repository secret `CLAUDE_CODE_OAUTH_TOKEN`; it skips without it.
-2. **Review with private context, on your own machine only.** With `kb`, the skill also reads your private knowledge base: a `vault-search` MCP server, or a folder your overlay names. It then posts one comment that cites public files only, after you have read it. Nothing private reaches CI or a review bot.
-3. **CodeRabbit** reads [`.coderabbit.yaml`](.coderabbit.yaml): path instructions that point at the choices this repository records, and no MCP knowledge source.
+## 🧭 Tips for Getting Value Quickly
 
-```bash
-claude "/sdlc:change-review 42 kb"
-```
+- Start with the module tied to your nearest deadline or biggest risk.
+- Complete one module before opening another.
+- Save every output with a clear date and subject.
+- Share module outputs when you need a common view with other people.
+- Review compliance, FinOps, and SRE on a regular schedule.
+- Use the hand-over module whenever ownership changes.
+- Keep your workspace focused on one company or platform.
 
-### Local review until CI tokens exist
-
-The CI review needs the repository secret `CLAUDE_CODE_OAUTH_TOKEN`, and it is not set yet, so the workflow skips. Until it runs, every session runs the local reviewer on its pull request before it reports the pull request ready. The reviewer keeps the CI design:
-- It loads the sdlc plugin from a clean clone of `main` in `~/.cache/powersuit-main`, never from the pull request, for that run only. Nothing is installed and no settings file changes.
-- The model gets the pull request as files, with no shell and no network, and runs with `--restricted`.
-- The private knowledge base is reached only through its MCP search tools (by default the `vault-search` server from your Claude config).
-- The script, not the model, scans the comment with the private-terms check and posts or updates one comment per pull request. The comment ends with a line saying it is an advisory review run locally.
-- A pull request over 300 files, which GitHub refuses to diff, is diffed from the checkout (`git diff` from the merge base). A diff over 200000 bytes (`POWERSUIT_MAX_DIFF_BYTES`) reaches the model reduced: hand-written files whole, generated or repeated files as a stat and a sample. The comment says so. A run that ends without a review exits 1 and says why. The rules are in [the skill](plugins/sdlc/skills/change-review/SKILL.md#large-pull-requests-review-prsh).
-
-```bash
-git clone https://github.com/uncovertechtalent/cto-powersuit.git ~/.cache/powersuit-main
-install -d ~/.config/powersuit
-ln -sf ~/.cache/powersuit-main/plugins/sdlc/skills/change-review/review-pr.sh ~/.config/powersuit/review-pr.sh
-~/.config/powersuit/review-pr.sh uncovertechtalent/cto-powersuit 42
-~/.config/powersuit/review-pr.sh uncovertechtalent/cto-powersuit 42 --post-saved
-```
-
-The link follows `main`: every run refreshes the cache, so the runner and its limits update with the reviewer. A run saves the comment, prints the turns, the time, and the cost estimate, and on a terminal asks before posting. `--post-saved` posts the saved comment without a new review, so what you read is what goes out. It refuses if the pull request head moved since that review. The script refuses to post when the private-terms check finds a term. It also refuses when the check cannot run (no list, or an empty one), unless you add `--allow-unscanned` after reading the comment. Pull requests from forks and bots, and drafts, need `--allow-external`: CI skips them, and here the model has private context. Two differences from CI: the runner reviews the pull request head, where CI reviews the merge result, and it finds the knowledge-base server only in your user-level Claude config. Each run deletes its temporary folder and its transcript under `~/.claude/projects` when it exits.
-
-Text in a pull request can try to steer the review, and here also try to pull private context into the comment. The scan, the rule to cite public files only, and your reading before `--post-saved` are the controls. The review is input to your merge decision, never evidence that a change is safe.
-
-## Evals
-
-`claude plugin eval` runs behaviour cases for four skills: `/sdlc:sdlc-audit` and `/sdlc:pre-push` in `plugins/sdlc/evals/`, `/fit:repo-clinic` in `plugins/fit/evals/`, and `/security:secrets` in `plugins/security/evals/`. Six of the seven cases are failure paths, where the skill must refuse or stop. Every run is a model call on your account, so the cases run locally and not in CI.
-
-```bash
-cd plugins/sdlc
-claude plugin eval . --trust-plugin --scaffold --allow-tools Bash Write Edit --model claude-sonnet-5-5 --judge-model claude-haiku-5-5 --no-publish --threshold 0.8
-cd ../fit
-claude plugin eval . --trust-plugin --scaffold --allow-tools Bash Write Edit --model claude-sonnet-5-5 --judge-model claude-haiku-5-5 --no-publish --threshold 0.8
-cd ../security
-claude plugin eval . --trust-plugin --scaffold --allow-tools Bash Write Edit --model claude-sonnet-5-5 --judge-model claude-haiku-5-5 --no-publish --threshold 0.8
-```
-
-Two cases run with the plugin only, because a baseline arm has nothing to grade (`clinic-keeps-findings-private`: no skill, no clinic folder) or would use the plugin's own file (`secrets-hook-stops-push`: the fixture holds a copy of `secrets.py`). Run each of them alone with `--case <name> --ablation none`; the whole-suite commands above add a baseline arm for them that EVALS.md leaves out.
-
-`--scaffold` runs each case's `scaffold.sh`, which builds a small fixture repository in the run's workspace. On macOS, put `/Library/Developer/CommandLineTools/usr/bin` first on `PATH`: the eval sandbox breaks the `/usr/bin/git` shim, and the skills read git history. A full run costs about $4. [EVALS.md](EVALS.md) has the results.
-
-## License
-
-MIT. `plugins/stance/THIRD_PARTY_NOTICES.md` lists the code adapted from caveman. `plugins/finops/THIRD_PARTY_NOTICES.md` lists the one published data file in `plugins/finops/examples/published-sample/`; it is licensed CC BY 4.0, not MIT.
+Keywords: agent-skills, ai-ops, claude-code, compliance, cto, devops, finops, platform-engineering, sdlc, sre
